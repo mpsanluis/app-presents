@@ -1,0 +1,71 @@
+/* Paleta «Noche de Navidad» (RI-03) y tema oscuro (RI-01) */
+:root {
+  --fondo: #0F1A17;
+  --superficie: #1A2A25;
+  --superficie-2: #22352F;
+  --borde: #2A3D37;
+  --texto: #F1EDE4;
+  --texto-secundario: #A9B5AF;
+  --rojo: #E05A5A;
+  --dorado: #D9B45A;
+  --radio: 14px;
+  font-family: 'Outfit', system-ui, sans-serif; /* RI-02 */
+  color: var(--texto);
+  background: var(--fondo);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--fondo); }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.1rem; color: var(--dorado); margin: 20px 0 10px; }
+a { color: var(--dorado); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* En pantallas grandes, diseño de móvil centrado (RI-09) */
+.marco { max-width: 480px; margin: 0 auto; min-height: 100dvh; border-inline: 1px solid var(--borde); }
+.contenido { padding: 16px 16px 48px; }
+
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 16px; }
+.secundario { color: var(--texto-secundario); font-size: .92rem; }
+.pila > * + * { margin-top: 10px; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--borde); background: var(--superficie-2); border-radius: 12px;
+  padding: 10px 16px; cursor: pointer; text-decoration: none; color: var(--texto); min-height: 44px;
+}
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+.boton.principal { background: var(--dorado); border-color: var(--dorado); color: #1b1608; font-weight: 600; }
+.boton.peligro { background: transparent; border-color: var(--rojo); color: var(--rojo); }
+.boton.ancho { width: 100%; }
+.boton.pequeno { min-height: 34px; padding: 4px 10px; font-size: .9rem; }
+
+.campo { display: block; }
+.campo > span, .campo > label > span { display: block; font-size: .9rem; color: var(--texto-secundario); margin-bottom: 4px; }
+.campo .obligatorio { color: var(--rojo); }
+.entrada {
+  width: 100%; background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 10px 12px; min-height: 44px; outline: none;
+}
+.entrada:focus { border-color: var(--dorado); }
+textarea.entrada { min-height: 70px; resize: vertical; }
+.ayuda { font-size: .8rem; color: var(--texto-secundario); margin-top: 3px; }
+
+.error { color: var(--rojo); font-size: .92rem; }
+.exito { color: #8fd19e; font-size: .92rem; }
+.aviso { border-left: 3px solid var(--dorado); background: var(--superficie); padding: 10px 12px; border-radius: 8px; font-size: .9rem; color: var(--texto-secundario); }
+
+.etiqueta { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde); font-size: .88rem; }
+.etiqueta button { background: none; border: none; color: var(--texto-secundario); cursor: pointer; padding: 0 0 0 2px; font-size: 1rem; line-height: 1; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.lista { list-style: none; margin: 0; padding: 0; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.lista li { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--superficie); min-height: 52px; }
+.lista li + li { border-top: 1px solid var(--borde); }
+.lista .crece { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lista a.fila { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--texto); width: 100%; }
+
+.fila-formulario { display: flex; gap: 8px; }
+.fila-formulario .entrada { flex: 1; }
