@@ -10,21 +10,21 @@ export const CATEGORIAS = [
     o('maquillaje', 'Maquillaje', 'Makeup'), o('perfumes', 'Perfumes', 'Perfume'), o('spa', 'Spa', 'Spa')] },
   { ...o('deporte', 'Deporte', 'Sports'), objetos: [
     o('objeto', 'Objeto para deporte', 'Sports gear'), o('ropa', 'Ropa de deporte', 'Sportswear')] },
-  { ...o('dinero', 'Dinero-vales', 'Money & Vouchers'), objetos: [
+  { ...o('dinero', 'Dinero-Vales', 'Money & Vouchers'), objetos: [
     o('bonos', 'Bonos', 'Passes'), o('dinero', 'Dinero', 'Cash'), o('entradas', 'Entradas', 'Tickets'),
     o('suscripciones', 'Suscripciones', 'Subscriptions'), o('vales', 'Vales simbólicos', 'Gift coupons')] },
   { ...o('hogar', 'Hogar', 'Home'), objetos: [
     o('ambientadores', 'Ambientadores', 'Air fresheners'), o('decoracion', 'Decoración', 'Decor'),
     o('menaje', 'Menaje de cocina', 'Kitchenware'), o('muebles', 'Muebles', 'Furniture'), o('plantas', 'Plantas', 'Plants'),
     o('textil', 'Textil', 'Home textiles'), o('velas', 'Velas', 'Candles')] },
-  { ...o('joyeria', 'Joyería-bisutería', 'Jewelry'), tiendasDe: 'ropa', objetos: [
+  { ...o('joyeria', 'Joyería-Bisutería', 'Jewelry'), tiendasDe: 'ropa', objetos: [
     o('anillos', 'Anillos', 'Rings'), o('colgantes', 'Colgantes', 'Necklaces'), o('pendientes', 'Pendientes', 'Earrings'),
     o('pulseras', 'Pulseras', 'Bracelets'), o('relojes', 'Relojes', 'Watches')] },
   { ...o('juegos', 'Juegos', 'Games'), objetos: [
     o('mesa', 'Juegos de mesa', 'Board games'), o('puzzles', 'Puzzles y construcción', 'Puzzles & building sets'),
     o('videojuegos', 'Videojuegos', 'Video games')] },
   { ...o('libros', 'Libros', 'Books'), objetos: [
-    o('accesorios', 'Accesorios', 'Accessories'), o('ebook', 'E-book', 'E-book'), o('lecturas', 'Lecturas', 'Books')] },
+    o('accesorios', 'Accesorios', 'Accessories'), o('ebook', 'E-Book', 'E-book'), o('lecturas', 'Lecturas', 'Books')] },
   { ...o('musica', 'Música', 'Music'), objetos: [
     o('altavoz', 'Altavoz', 'Speaker'), o('auriculares', 'Auriculares', 'Headphones'),
     o('conciertos', 'Entradas de conciertos', 'Concert tickets')] },
@@ -84,3 +84,16 @@ export function mensajesCatalogo(idioma) {
   for (const e of ESTATUS) m.est[e.clave] = e[idioma]
   return m
 }
+
+// Ocasiones del regalo (RD-70). «Otro» admite un texto libre.
+export const OCASIONES = ['papanoel', 'reyes', 'cumpleanos', 'santo', 'otro']
+// Orden de las ocasiones sin fecha supuesta dentro de un año (RF-116)
+export const ORDEN_OCASION_SIN_FECHA = ['cumpleanos', 'santo', 'otro']
+export const ANIO_POR_DEFECTO = 2027
+export const ANIOS = Array.from({ length: 21 }, (_, i) => 2020 + i)
+export const TICKETS = ['papel', 'digital', 'sin']
+export const UNIDADES_DEVOLUCION = ['dias', 'meses']
+export const DEVOLUCION_MAX = 36
+
+// Grupos de serie de las personas (RD-74). Los textos van en i18n (grp.*).
+export const GRUPOS_SERIE = ['familia', 'amistades', 'trabajo']

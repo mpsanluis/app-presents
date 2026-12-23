@@ -32,6 +32,13 @@ function volver() {
     </button>
 
     <div class="derecha">
+      <!-- La casa lleva siempre al Menú Inicio (RF-115) -->
+      <RouterLink v-if="!enInicio" to="/" class="icono" :aria-label="t('barra.inicio')" :title="t('barra.inicio')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>
+      </RouterLink>
+      <span v-else class="icono desactivado" aria-disabled="true" :title="t('barra.inicio')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>
+      </span>
       <!-- Bandera del idioma actual (RF-91, RF-95) -->
       <button class="icono" :aria-label="t('barra.cambiarIdioma')" :title="t('barra.cambiarIdioma')" @click="cambiarIdioma">
         <IconoBandera :idioma="locale" />
@@ -58,6 +65,8 @@ function volver() {
   border-radius: 10px; border: none; background: none; color: var(--texto); cursor: pointer;
 }
 .icono:hover { background: var(--superficie); }
+.icono.desactivado { opacity: .35; cursor: default; }
+.icono.desactivado:hover { background: none; }
 .modo {
   display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--borde); background: var(--superficie);
   border-radius: 999px; padding: 6px 12px 6px 6px; cursor: pointer; font-size: .92rem; min-height: 40px;

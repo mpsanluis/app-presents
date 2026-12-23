@@ -5,7 +5,11 @@ import { reactive } from 'vue'
 export const estado = reactive({
   usuarioId: null,
   usuarioNombre: '',
-  escritura: false, // la app empieza siempre en modo lectura (RF-11)
+  escritura: true, // la app se abre en modo escritura (RF-100)
+  sucio: false, // hay un formulario con cambios sin guardar (RF-115)
+  pendiente: null, // ruta a la que ir después de entrar (p. ej., un regalo recibido)
+  versionNueva: false, // hay una versión nueva por instalar (RF-113)
+  actualizar: null, // función que instala la versión nueva
 })
 
 export const LIMITE = 50 // RV-02: todos los máximos son 50

@@ -2,6 +2,8 @@
 import { createI18n } from 'vue-i18n'
 import es from './es.js'
 import en from './en.js'
+import es02 from './es-v02.js'
+import en02 from './en-v02.js'
 import { mensajesCatalogo } from '../data/catalogo.js'
 
 const GUARDADO = 'app-presents-idioma'
@@ -12,13 +14,22 @@ function idiomaInicial() {
   return (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'es' // RF-93
 }
 
+// Combina los textos de la 0.2 con los anteriores: lo que se repite sustituye a lo viejo
+function unir(base, extra) {
+  const salida = { ...base }
+  for (const [k, v] of Object.entries(extra)) {
+    salida[k] = v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' ? unir(base[k], v) : v
+  }
+  return salida
+}
+
 export const i18n = createI18n({
   legacy: false,
   locale: idiomaInicial(),
   fallbackLocale: 'es',
   messages: {
-    es: { ...es, ...mensajesCatalogo('es') },
-    en: { ...en, ...mensajesCatalogo('en') },
+    es: { ...unir(es, es02), ...mensajesCatalogo('es') },
+    en: { ...unir(en, en02), ...mensajesCatalogo('en') },
   },
 })
 
@@ -38,6 +49,15 @@ export const nombrePersona = (p) => (p.es_yo ? t('yo') : p.nombre)
 export const nombreCategoria = (c) => (c.clave ? t(`cat.${c.clave}`) : c.nombre)
 export const nombreObjeto = (r) => (r.objeto_clave ? t(`obj.${r.objeto_clave}`) : r.objeto)
 export const nombreEstatus = (clave) => t(`est.${clave}`)
+export const nombreGrupo = (g) => (g.clave ? t(`grp.${g.clave}`) : g.nombre)
+export const nombreOcasion = (r) => (r.ocasion === 'otro' && r.ocasion_texto ? r.ocasion_texto : r.ocasion ? t(`oca.${r.ocasion}`) : '')
+
+/** Fecha «2027-01-06» → «06/01/2027» (o «01/06/2027» en inglés). */
+export function formatoFecha(iso) {
+  if (!iso) return ''
+  const [a, m, d] = iso.split('-').map(Number)
+  return new Intl.DateTimeFormat(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(a, m - 1, d))
+}
 
 export const ordenar = (lista, fnNombre) =>
   [...lista].sort((a, b) => fnNombre(a).localeCompare(fnNombre(b), locale(), { sensitivity: 'base' }))

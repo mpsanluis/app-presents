@@ -10,8 +10,9 @@ const mensaje = ref('')
 
 // Menú de Ajustes (RI-06)
 const enlaces = [
-  ['familia', '/ajustes/familia', '👪'],
+  ['circulo', '/ajustes/circulo', '👥'],
   ['personas', '/ajustes/personas', '🧑'],
+  ['grupos', '/ajustes/grupos', '🗂️'],
   ['categorias', '/ajustes/categorias', '🏷️'],
   ['tiendas', '/ajustes/tiendas', '🏬'],
 ]
@@ -44,6 +45,9 @@ async function restablecer() {
     </li>
     <li>
       <RouterLink to="/ajustes/cuenta" class="fila"><span>👤&nbsp; {{ t('ajustes.cuenta') }}</span><span class="secundario">›</span></RouterLink>
+    </li>
+    <li>
+      <RouterLink to="/ajustes/manual" class="fila"><span>📖&nbsp; {{ t('ajustes.manual') }}</span><span class="secundario">›</span></RouterLink>
     </li>
     <li>
       <RouterLink to="/ajustes/acerca" class="fila"><span>ℹ️&nbsp; {{ t('ajustes.acerca') }}</span><span class="secundario">›</span></RouterLink>

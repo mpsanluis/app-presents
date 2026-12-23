@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { mostrarNovedades } from '../../lib/novedades.js'
 const { t } = useI18n()
 const version = __APP_VERSION__ // RF-81
 </script>
@@ -11,6 +12,7 @@ const version = __APP_VERSION__ // RF-81
     <strong>{{ t('app.titulo') }}</strong>
     <span class="secundario">{{ t('ajustes.version', { v: version }) }}</span>
     <p>{{ t('ajustes.acercaTexto') }}</p>
+    <button class="boton" @click="mostrarNovedades(true)">{{ t('ajustes.verNovedades') }}</button>
     <a href="https://github.com/mpsanluis/app-presents" target="_blank" rel="noopener">github.com/mpsanluis/app-presents</a>
   </div>
 </template>
