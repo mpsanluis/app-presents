@@ -6,6 +6,7 @@ const enc = new TextEncoder()
 const dec = new TextDecoder()
 
 export const SAL_USUARIOS = 'app-presents/usuarios/v1'
+export const SAL_NOMBRES = 'app-presents/nombres/v1'
 export const ITERACIONES_USUARIOS = 150000
 export const ITERACIONES_FAMILIAS = 200000
 
@@ -21,6 +22,17 @@ export async function resumenCredenciales(usuario, contrasena) {
   const clave = await material(`${usuario.trim().toLowerCase()}\n${contrasena}`)
   const bits = await crypto.subtle.deriveBits(
     { name: 'PBKDF2', salt: enc.encode(SAL_USUARIOS), iterations: ITERACIONES_USUARIOS, hash: 'SHA-256' },
+    clave,
+    256,
+  )
+  return aHex(bits)
+}
+
+/** Resumen (hash) solo del nombre de usuario: sirve para saber si un nombre está reservado sin dejarlo legible (RF-110). */
+export async function resumenNombre(usuario) {
+  const clave = await material(usuario.trim().toLowerCase())
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: enc.encode(SAL_NOMBRES), iterations: ITERACIONES_USUARIOS, hash: 'SHA-256' },
     clave,
     256,
   )

@@ -2,10 +2,12 @@
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { estado } from '../../lib/estado.js'
+import { olvidarSesion } from '../../lib/sesion.js'
 
 const { t } = useI18n()
 const router = useRouter()
 function salir() { // RF-03
+  olvidarSesion()
   Object.assign(estado, { usuarioId: null, usuarioNombre: '', escritura: false })
   router.replace('/login')
 }

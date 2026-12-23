@@ -11,7 +11,7 @@ export default defineConfig({
     vue(),
     // Funciona sin conexión y se puede instalar como icono (RNF-08, DT-09)
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt', // avisa de la versión nueva y deja elegir cuándo actualizar (RF-113)
       workbox: { globPatterns: ['**/*.{js,css,html,wasm,woff2,png,svg}'] },
       manifest: {
         name: 'Regalos · App Presents',
